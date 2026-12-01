@@ -8,7 +8,7 @@
    version="1.1"
    id="svg1"
    inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
-   sodipodi:docname="SkillCheck_bord_final.svg"
+   sodipodi:docname="SkillCheck_bord_finall.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
@@ -24,9 +24,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="0.49632131"
-     inkscape:cx="1096.0642"
-     inkscape:cy="1088.0049"
+     inkscape:zoom="0.3572201"
+     inkscape:cx="851.01593"
+     inkscape:cy="635.46255"
      inkscape:window-width="1920"
      inkscape:window-height="939"
      inkscape:window-x="0"
@@ -300,16 +300,16 @@
        style="fill:none;stroke:#000000;stroke-width:0.55" />
     <text
        xml:space="preserve"
-       style="font-size:16.9333px;writing-mode:lr-tb;direction:ltr;white-space:pre;inline-size:79.0509;fill:#fc0900;fill-opacity:1;stroke:#000000;stroke-width:0.264583"
+       style="font-size:16.9333px;writing-mode:lr-tb;direction:ltr;white-space:pre;inline-size:79.0509;display:inline;fill:#fc0900;fill-opacity:1;stroke:#000000;stroke-width:0.264583"
        x="72.208778"
        y="344.6102"
        id="text63"><tspan
          x="72.208778"
          y="344.6102"
-         id="tspan1">Glært </tspan><tspan
+         id="tspan3">Glært </tspan><tspan
          x="72.208778"
          y="365.77683"
-         id="tspan2">PlEXY</tspan></text>
+         id="tspan4">PlEXY</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:16.9333px;writing-mode:lr-tb;direction:ltr;fill:#354ac7;fill-opacity:1;stroke:#000000;stroke-width:0.264583"
