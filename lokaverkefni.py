@@ -42,6 +42,11 @@ np = neopixel.NeoPixel(Pin(18, Pin.OUT), 60)
 
 # SCORE SYSTEM
 
-rope = 6
 
-
+def show_score():
+    for i in range(12):
+        if i < rope:
+            npscore[i] = (255, 0, 0)  # RED
+        else:
+            npscore[i] = (0, 0, 255)  # BLUE
+    npscore.write()
