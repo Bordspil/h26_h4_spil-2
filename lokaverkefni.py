@@ -27,15 +27,21 @@ p1takki2 = [
 ]
 
 # PLAYER 2 BUTTONS
-    p2takka = 
-    Pin(6, Pin.IN, Pin.PULL_UP),
-]
-
-p2takki2 = [
+p2takka = [
     Pin(7, Pin.IN, Pin.PULL_UP),
 ]
 
+p2takki2 = [
+    Pin(8, Pin.IN, Pin.PULL_UP),
+]
+
 # NEOPIXEL
-npscore = neopixel.NeoPixel(Pin(16, Pin.OUT), 10)
+npscore = neopixel.NeoPixel(Pin(16, Pin.OUT), 12)
 
 np = neopixel.NeoPixel(Pin(18, Pin.OUT), 60)
+
+# SCORE SYSTEM
+
+rope = 6
+
+
