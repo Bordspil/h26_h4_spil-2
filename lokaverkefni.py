@@ -33,38 +33,18 @@ colours = [RED, BLUE]
 
 
 # Musik
-BUZZER_PIN = 17   # CHANGE THIS to the pin the buzzer is connected to
-SOUND_TEMPO = 3   # Lower = faster music, higher = slower
+BUZZER_PIN = 17   # The pin the buzzer is connected to
+SOUND_TEMPO = 3   # Lower = faster, higher = slower
 
-
-# Songs from onlinesequencer.net: open the song, click Edit, Ctrl+A, Ctrl+C.
-# Paste between the quotes and remove "Online Sequencer:12345:" from the
-# start and ";:" from the end. An empty song '' just plays nothing.
-START_SONG = ''     # Plays once when the board is turned on
-VICTORY_SONG = ''   # FF7 victory, plays when someone wins the whole game
-HIT_FROM_BEAT = None  # Beat where the last tune of START_SONG begins. That tune plays on every hit.
+# Songs from onlinesequencer.net (time, note, length, instrument)
+START_SONG = '0 C6 4 13;4 F6 4 13;8 A6 4 13'
+HIT_SONG = '0 A6 4 13'
+VICTORY_SONG = '0 C6 1 57;2 C6 1 57;4 C6 1 57;6 C6 6 57;12 G#5 6 57;18 A#5 6 57;24 C6 4 57;28 A#5 2 57;30 C6 18 57'
 
 
 buzzer = Pin(BUZZER_PIN)
 sound = None
 last_sound_tick = 0
-
-
-# Cuts out the part of a song from from_beat to the end, and moves it so it starts at 0.
-def song_from(song, from_beat):
-    notes = []
-    for note in song.split(";"):
-        parts = note.split(" ")
-        if float(parts[0]) >= from_beat:
-            parts[0] = str(float(parts[0]) - from_beat)
-            notes.append(" ".join(parts))
-    return ";".join(notes)
-
-
-if START_SONG and HIT_FROM_BEAT is not None:
-    HIT_SONG = song_from(START_SONG, HIT_FROM_BEAT)
-else:
-    HIT_SONG = ''
 
 
 # Starts a sound without stopping the game. Stops the sound that was playing before.
@@ -236,7 +216,7 @@ while True:
 
 
         np.write()
-    
+
 
         # Makes everything go back to 0. Helps with debouncing the big and small button so you don't get million points
         # Chat gpt helped a lot for this one…
