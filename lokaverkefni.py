@@ -2,6 +2,7 @@ from machine import Pin
 import neopixel
 import time
 import random
+from buzzer_music import music
 
 
 # Wires
@@ -32,7 +33,73 @@ colours = [RED, BLUE]
 
 
 # Musik
-# MUSIK: Set up the speaker and sounds here.
+BUZZER_PIN = 17   # CHANGE THIS to the pin the buzzer is connected to
+SOUND_TEMPO = 3   # Lower = faster music, higher = slower
+
+
+# Songs from onlinesequencer.net: open the song, click Edit, Ctrl+A, Ctrl+C.
+# Paste between the quotes and remove "Online Sequencer:12345:" from the
+# start and ";:" from the end. An empty song '' just plays nothing.
+START_SONG = ''     # Plays once when the board is turned on
+VICTORY_SONG = ''   # FF7 victory, plays when someone wins the whole game
+HIT_FROM_BEAT = None  # Beat where the last tune of START_SONG begins. That tune plays on every hit.
+
+
+buzzer = Pin(BUZZER_PIN)
+sound = None
+last_sound_tick = 0
+
+
+# Cuts out the part of a song from from_beat to the end, and moves it so it starts at 0.
+def song_from(song, from_beat):
+    notes = []
+    for note in song.split(";"):
+        parts = note.split(" ")
+        if float(parts[0]) >= from_beat:
+            parts[0] = str(float(parts[0]) - from_beat)
+            notes.append(" ".join(parts))
+    return ";".join(notes)
+
+
+if START_SONG and HIT_FROM_BEAT is not None:
+    HIT_SONG = song_from(START_SONG, HIT_FROM_BEAT)
+else:
+    HIT_SONG = ''
+
+
+# Starts a sound without stopping the game. Stops the sound that was playing before.
+def play(song):
+    global sound
+    if not song:
+        return
+    if sound:
+        sound.stop()
+    sound = music(song, looping=False, tempo=SOUND_TEMPO, pins=[buzzer])
+
+
+# Has to run all the time. Moves the music forward every 40 ms.
+def update_sound():
+    global sound, last_sound_tick
+    if sound and time.ticks_diff(time.ticks_ms(), last_sound_tick) >= 40:
+        last_sound_tick = time.ticks_ms()
+        if not sound.tick():
+            sound = None
+
+
+# Plays the whole sound and waits until it is done.
+def play_and_wait(song):
+    play(song)
+    while sound:
+        update_sound()
+        time.sleep_ms(1)
+
+
+# Same as time.sleep_ms but the music keeps playing, so the buzzer doesn't get stuck on one note.
+def wait_ms(ms):
+    start = time.ticks_ms()
+    while time.ticks_diff(time.ticks_ms(), start) < ms:
+        update_sound()
+        time.sleep_ms(1)
 
 
 # GAME Stuff!!!
@@ -51,7 +118,7 @@ yellow_interval = 1000
 
 
 maximum_score = 10
-wins_required = 3
+wins_required = 2
 round_pause = 1000
 
 
@@ -62,6 +129,10 @@ new_round = True
 
 round_wins = [0, 0]
 white_targets = [[], []]
+
+
+# Start sound when the board is turned on
+play_and_wait(START_SONG)
 
 
 # MAIN GAME!
@@ -136,16 +207,15 @@ while True:
 
 
         # A little start for the game just blinking lights
-        # MUSIK: Play intro music here before the countdown.
         for i in range(3):
             np.fill(WHITE)
             np.write()
-            time.sleep_ms(500)
+            wait_ms(500)
 
 
             np.fill(OFF)
             np.write()
-            time.sleep_ms(500)
+            wait_ms(500)
 
 
         # Makes the players and white points.
@@ -166,7 +236,7 @@ while True:
 
 
         np.write()
-
+    
 
         # Makes everything go back to 0. Helps with debouncing the big and small button so you don't get million points
         # Chat gpt helped a lot for this one…
@@ -190,6 +260,7 @@ while True:
 
 
     now = time.ticks_ms()
+    update_sound()
 
 
     # Moving the players and penalty. The penalty is going slower and losing a streek.
@@ -296,7 +367,7 @@ while True:
                 if hit_targets[p] != -1:
                     points[p] = 1
                     collected_white[hit_targets[p]] = True
-                    # MUSIK: Play white hit sound here (+1 point).
+                    play(HIT_SONG)
 
 
                 else:
@@ -310,7 +381,7 @@ while True:
                 if (yellow_position in player_leds[p]):
                     points[p] = 2
                     collected_yellow = True
-                    # MUSIK: Play yellow hit sound here (+2 points).
+                    play(HIT_SONG)
                 else:
                     misses[p] = True
 
@@ -440,7 +511,7 @@ while True:
 
         # Checks who wins
         if round_wins[winner] >= wins_required:
-            # MUSIK: Play game victory music here before the winner lights.
+            play_and_wait(VICTORY_SONG)
 
 
             # Winner lights!!!
@@ -468,6 +539,6 @@ while True:
 
         # Start the next round!!!
         else:
-            time.sleep_ms(round_pause)
+            wait_ms(round_pause)
             new_round = True
     time.sleep_ms(1)
