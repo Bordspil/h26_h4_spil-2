@@ -21,12 +21,12 @@ npscore = neopixel.NeoPixel(Pin(16, Pin.OUT), 11)
 
 
 # Color
-RED = (20, 0, 0)
-BLUE = (0, 0, 20)
-PURPLE = (20, 0, 20)
-WHITE = (20, 20, 20)
-YELLOW = (20, 20, 0)
-OFF = (0, 0, 0)
+RED = [255, 0, 0]
+BLUE = [0, 0, 255]
+PURPLE = [255, 0, 255]
+WHITE = [255, 255, 255]
+YELLOW = [255, 255, 0]
+OFF = [0, 0, 0]
 
 
 colours = [RED, BLUE]
@@ -150,7 +150,11 @@ while True:
 
 
         # This checks where the players are
-        player_leds = [[(positions[p] - i) % 60 for i in range(lengths[p])] for p in range(2)]
+        player_leds = [[], []]
+        for p in range(2):
+            for i in range(lengths[p]):
+                led = (positions[p] - i) % 60
+                player_leds[p].append(led)
 
 
         # White points
@@ -167,7 +171,10 @@ while True:
                     occupied.append((led + 1) % 60)
 
 
-                available = [i for i in range(60) if i not in occupied and (i + 1) % 60 not in occupied]
+                available = []
+                for i in range(60):
+                    if i not in occupied and (i + 1) % 60 not in occupied:
+                        available.append(i)
 
 
                 position = random.choice(available)
@@ -227,8 +234,8 @@ while True:
         last_yellow = now
 
 
-        last_big = [button.value() for button in big_buttons]
-        last_small = [button.value() for button in small_buttons]
+        last_big = [big_buttons[0].value(), big_buttons[1].value()]
+        last_small = [small_buttons[0].value(), small_buttons[1].value()]
 
 
         last_big_press = [now, now]
@@ -259,7 +266,11 @@ while True:
 
 
     # Just checks for the players position
-    player_leds = [[(positions[p] - i) % 60 for i in range(lengths[p])] for p in range(2)]
+    player_leds = [[], []]
+    for p in range(2):
+        for i in range(lengths[p]):
+            led = (positions[p] - i) % 60
+            player_leds[p].append(led)
 
 
     # Sees if any player is on the white points.
@@ -268,8 +279,11 @@ while True:
 
     for p in range(2):
         for target in range(2):
-            if any(i in white_targets[target] for i in player_leds[p]):
-                hit_targets[p] = target
+            for i in player_leds[p]:
+                if i in white_targets[target]:
+                    hit_targets[p] = target
+                    break
+            if hit_targets[p] != -1:
                 break
 
 
@@ -285,7 +299,10 @@ while True:
                 occupied = (white_targets[0] + white_targets[1] + player_leds[0] + player_leds[1])
 
 
-                available = [i for i in range(60) if i not in occupied]
+                available = []
+                for i in range(60):
+                    if i not in occupied:
+                        available.append(i)
 
 
                 if available:
@@ -298,8 +315,8 @@ while True:
     #   big_buttons[0].value(),
     #   big_buttons[1].value()
     #   ]
-    big = [button.value() for button in big_buttons]
-    small = [button.value() for button in small_buttons]
+    big = [big_buttons[0].value(), big_buttons[1].value()]
+    small = [small_buttons[0].value(), small_buttons[1].value()]
 
 
     press_big = [False, False]
@@ -375,10 +392,12 @@ while True:
     for p in range(2):
         if points[p] > 0:
     # Point to the player who got the white points.
-            streaks[p] += 1
+            streaks[p] = streaks[p] + (1)
 
 
-            speeds[p] = max(minimum_speed, speeds[p] - speed_increase)
+            speeds[p] = speeds[p] - speed_increase
+            if speeds[p] < minimum_speed:
+                speeds[p] = minimum_speed
 
 
             if streaks[p] >= streak_limit:
@@ -396,7 +415,11 @@ while True:
 
 
     # Recalculates the players LEDs place.
-    player_leds = [[(positions[p] - i) % 60 for i in range(lengths[p])] for p in range(2)]
+    player_leds = [[], []]
+    for p in range(2):
+        for i in range(lengths[p]):
+            led = (positions[p] - i) % 60
+            player_leds[p].append(led)
 
 
     # Makes whites come back at a random spot.
@@ -421,7 +444,10 @@ while True:
                 occupied.append((led + 1) % 60)
 
 
-            available = [i for i in range(60) if i not in occupied and (i + 1) % 60 not in occupied]
+            available = []
+            for i in range(60):
+                if i not in occupied and (i + 1) % 60 not in occupied:
+                    available.append(i)
 
 
             if available:
@@ -433,8 +459,11 @@ while True:
     if points[0] > 0 or points[1] > 0:
 
 
-        score += points[0] - points[1]
-        score = max(0, min(maximum_score, score))
+        score = score + (points[0] - points[1])
+        if score > maximum_score:
+            score = maximum_score
+        if score < 0:
+            score = 0
 
 
         for i in range(maximum_score):
@@ -481,7 +510,7 @@ while True:
             winner = 1
 
 
-        round_wins[winner] += 1
+        round_wins[winner] = round_wins[winner] + (1)
         # MUSIK: Play round victory sound here.
 
 
