@@ -1,4 +1,5 @@
 from machine import Pin
+from time import sleep_ms
 import neopixel
 import time
 import random
@@ -88,7 +89,7 @@ minimum_speed = 40
 speed_increase = 20
 
 
-streak_limit = 7
+streak_limit = 5
 penalty_time = 500
 debounce = 20
 
@@ -197,12 +198,12 @@ while True:
         for i in range(3):
             np.fill(WHITE)
             np.write()
-            wait_ms(500)
+            sleep_ms(500)
 
 
             np.fill(OFF)
             np.write()
-            wait_ms(500)
+            sleep_ms(500)
 
 
         # Makes the players and white points.
