@@ -26,6 +26,7 @@ BLUE = (0, 0, 20)
 PURPLE = (20, 0, 20)
 WHITE = (20, 20, 20)
 YELLOW = (20, 20, 0)
+GREEN = (0, 20, 0)
 OFF = (0, 0, 0)
 
 
@@ -39,6 +40,8 @@ SOUND_TEMPO = 3   # Lower = faster, higher = slower
 # Songs from onlinesequencer.net (time, note, length, instrument)
 START_SONG = '0 C6 4 13;4 F6 4 13;8 A6 4 13'
 HIT_SONG = '0 A6 4 13'
+COUNTDOWN_NOTES = ['G5', 'F5', 'E5', 'D5', 'C5']   # 5, 4, 3, 2, 1
+GO_NOTE = 'C6'
 VICTORY_SONG = '0 C6 1 57;2 C6 1 57;4 C6 1 57;6 C6 6 57;12 G#5 6 57;18 A#5 6 57;24 C6 4 57;28 A#5 2 57;30 C6 18 57'
 
 
@@ -88,7 +91,7 @@ minimum_speed = 40
 speed_increase = 20
 
 
-streak_limit = 7
+streak_limit = 5
 penalty_time = 500
 debounce = 20
 
@@ -186,16 +189,24 @@ while True:
         npscore.write()
 
 
-        # A little start for the game just blinking lights
-        for i in range(3):
+        # Race countdown 5, 4, 3, 2, 1 with lower and lower beeps
+        for note in COUNTDOWN_NOTES:
             np.fill(WHITE)
             np.write()
-            wait_ms(500)
+            play('0 ' + note + ' 2 0')
+            wait_ms(250)
 
 
             np.fill(OFF)
             np.write()
-            wait_ms(500)
+            wait_ms(750)
+
+
+        # GO! High note and green lights
+        np.fill(GREEN)
+        np.write()
+        play('0 ' + GO_NOTE + ' 6 0')
+        wait_ms(700)
 
 
         # Makes the players and white points.
