@@ -8,17 +8,17 @@ from buzzer_music import music
 
 # Wires
 win_leds = [
-    [Pin(4, Pin.OUT), Pin(5, Pin.OUT), Pin(6, Pin.OUT)],
-    [Pin(1, Pin.OUT), Pin(2, Pin.OUT), Pin(42, Pin.OUT)]
+    Pin(39, Pin.OUT),
+    Pin(17, Pin.OUT)
 ]
 
 
-big_buttons = [Pin(40, Pin.IN, Pin.PULL_UP), Pin(7, Pin.IN, Pin.PULL_UP)]
-small_buttons = [Pin(41, Pin.IN, Pin.PULL_UP), Pin(8, Pin.IN, Pin.PULL_UP)]
+big_buttons = [Pin(21, Pin.IN, Pin.PULL_UP), Pin(16, Pin.IN, Pin.PULL_UP)]
+small_buttons = [Pin(41, Pin.IN, Pin.PULL_UP), Pin(13, Pin.IN, Pin.PULL_UP)]
 
 
-np = neopixel.NeoPixel(Pin(18, Pin.OUT), 60)
-npscore = neopixel.NeoPixel(Pin(16, Pin.OUT), 11)
+np = neopixel.NeoPixel(Pin(11, Pin.OUT), 60)
+npscore = neopixel.NeoPixel(Pin(40, Pin.OUT), 11)
 
 
 # Color
@@ -34,7 +34,7 @@ colours = [RED, BLUE]
 
 
 # Musik
-BUZZER_PIN = 17   # The pin the buzzer is connected to
+BUZZER_PIN = 18   # The pin the buzzer is connected to
 SOUND_TEMPO = 3   # Lower = faster, higher = slower
 
 # Songs from onlinesequencer.net (time, note, length, instrument)
@@ -112,8 +112,7 @@ round_wins = [0, 0]
 white_targets = [[], []]
 
 for p in range(2):
-    for i in range(3):
-        win_leds[p][i].value(0)
+    win_leds[p].value(0)
 
 # Start sound when the board is turned on
 play_and_wait(START_SONG)
@@ -398,7 +397,7 @@ while True:
         # MUSIK: Play round victory sound here.
 
         # Kveikir á ROUND leds sem eru 3
-        win_leds[winner][round_wins[winner] - 1].value(1)
+        win_leds[winner].value(1)
 
         # Sér hver vinnur alveg
         if round_wins[winner] >= wins_required:
