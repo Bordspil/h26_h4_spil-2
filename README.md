@@ -1,4 +1,4 @@
-# (nafn hér)
+# Skill Check
 
 Borðspil fyrir tvo.
 
@@ -6,7 +6,7 @@ Borðspil fyrir tvo.
 
 ## Markmið
 
-Sá sem vinnur 2 lotur af 3 vinnur leikinn. Til að vinna lotu þarftu að draga stigaræmuna alla leið yfir á hlið andstæðingsins.
+Markmiðið er að vinna 3 leikir. Til að vinna lotu þarftu að draga stigaræmuna alla leið yfir á hlið andstæðingsins.
 
 ## Uppsetning
 
@@ -19,9 +19,9 @@ Sá sem vinnur 2 lotur af 3 vinnur leikinn. Til að vinna lotu þarftu að draga
 2. Á hringnum eru **svartir reitir** (2 reitir saman) sem hverfa aldrei. Ýttu á takkann þinn þegar liturinn þinn er á svörtum reit og þú færð **+1 stig**. Það telst hitt ef annað hvort ljósið þitt er á reitnum.
 3. Stundum birtist **gulur reitur** (1 reitur). Ef þú hittir á hann færðu **+2 stig**.
 4. Í hvert skipti sem þú hittir (streak) fer liturinn þinn hraðar og hraðar, þar til þú klúðrar.
-5. Ef þú ýtir og hittir ekki **læsist takkinn þinn** í smá stund (u.þ.b. hálfa sekúndu) og liturinn þinn fer aftur á byrjunarhraða.
-6. Ef þú hittir **7 sinnum í röð** minnkar liturinn þinn niður í **1 ljós**.
-7. Þegar litirnir lenda á sama stað á hringnum blandast þeir og verða **fjólubláir** á meðan þeir eru saman.
+5. Ef þú ýtir og hittir ekki takkan verður liturinn þinn aftur á base hraða.
+6. Ef þú hittir **5 sinnum í röð** minnkar liturinn þinn niður í **1 ljós**.
+7. Þegar litirnir lenda á sama stað á hringnum blandast þeir en **blái** fer yfir meðan þeir eru saman.
 8. Stigin sjást á LED-ræmunni efst á borðinu. Ræman virkar eins og **reipitog**: hún byrjar í miðjunni og í hvert skipti sem þú færð stig færist þinn litur einn reit lengra yfir á hlið andstæðingsins (gulur færir hann tvo). Sá sem fyrstur dregur ræmuna alla leið yfir vinnur lotuna og spilið byrjar upp á nýtt.
 9. Ljósin 3 við hliðina á tökkunum sýna hversu margar lotur hvor leikmaður hefur unnið.
 
@@ -35,3 +35,14 @@ Sá sem vinnur 2 lotur af 3 vinnur leikinn. Til að vinna lotu þarftu að draga
 ```
 git clone https://github.com/Bordspil/h26_h4_spil-2.git
 ```
+### Blueprint
+Verkefnið á blaði.
+[blueprint](blueprint)
+
+### Back
+Undir leikinu; hvernig það lýtur.
+[back](back.png)
+
+### Top
+Hvenig leikurinn lýtur út fyrir ofan.
+[top](top.png)
