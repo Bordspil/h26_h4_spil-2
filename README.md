@@ -37,7 +37,7 @@ git clone https://github.com/Bordspil/h26_h4_spil-2.git
 ```
 ### Blueprint
 Verkefnið á blaði.
-![blueprint](blueprint)
+![blueprint](blueprint.png)
 
 ### Back
 Undir leikinu; hvernig það lýtur.
