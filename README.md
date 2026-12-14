@@ -38,19 +38,19 @@ git clone https://github.com/Bordspil/h26_h4_spil-2.git
 ### Blueprint
 Verkefnið á blaði.
 
-<img src="blueprint.jpg" width="400">
+<img src="myndir_V5/blueprint.jpg" width="400">
 
 ### Back
 Undir leiknum; hvernig það lítur út.
 
-<img src="back.jpg" width="500">
+<img src="myndir_V5/back.jpg" width="400">
 
 ### Top
 Hvernig leikurinn lítur út fyrir ofan.
 
-<img src="top.jpg" width="500">
+<img src="myndir_V5/top.jpg" width="400">
 
 ### Myndband
+Ýttu á myndina til að sjá allt myndbandið.
 
-https://github.com/user-attachments/assets/f349dc86-dc3a-482c-826f-ab344fa80451
-
+<a href="https://github.com/user-attachments/assets/f349dc86-dc3a-482c-826f-ab344fa80451"><img src="myndir_V5/gameplay.gif" width="400"></a>
