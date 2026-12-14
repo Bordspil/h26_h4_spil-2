@@ -6,7 +6,7 @@ Borðspil fyrir tvo.
 
 ## Markmið
 
-Markmiðið er að vinna 3 leikir. Til að vinna lotu þarftu að draga stigaræmuna alla leið yfir á hlið andstæðingsins.
+Markmiðið er að vinna 3 leiki. Til að vinna lotu þarftu að draga stigaræmuna alla leið yfir á hlið andstæðingsins.
 
 ## Uppsetning
 
@@ -15,14 +15,14 @@ Markmiðið er að vinna 3 leikir. Til að vinna lotu þarftu að draga stigaræ
 
 ## Svona er spilað
 
-1. Liturinn þinn (2 ljós) ferðast kringum LED-hring í miðjunni. Báðir leikmenn byrja á sama hraða.
-2. Á hringnum eru **svartir reitir** (2 reitir saman) sem hverfa aldrei. Ýttu á takkann þinn þegar liturinn þinn er á svörtum reit og þú færð **+1 stig**. Það telst hitt ef annað hvort ljósið þitt er á reitnum.
+1. Liturinn þinn (2 ljós) fer í kringum LED-hringinn í miðjunni. Báðir leikmenn byrja á sama hraða.
+2. Á hringnum eru **svartir reitir** (2 reitir saman) sem hverfa aldrei. Ýttu á takkann þinn þegar þinn lit er á svörtum reit og þú færð **+1 stig**. Það telst sem stig ef annað hvort ljósið þitt er á reitnum.
 3. Stundum birtist **gulur reitur** (1 reitur). Ef þú hittir á hann færðu **+2 stig**.
-4. Í hvert skipti sem þú hittir (streak) fer liturinn þinn hraðar og hraðar, þar til þú klúðrar.
-5. Ef þú ýtir og hittir ekki takkan verður liturinn þinn aftur á base hraða.
+4. Í hvert skipti sem þú hittir (streak) fer liturinn þinn hraðar og hraðar, þangað til þú klúðrar.
+5. Ef þú ýtir á takkann og hittir ekki fer liturinn þinn aftur á byrjunarhraða.
 6. Ef þú hittir **5 sinnum í röð** minnkar liturinn þinn niður í **1 ljós**.
-7. Þegar litirnir lenda á sama stað á hringnum blandast þeir en **blái** fer yfir meðan þeir eru saman.
-8. Stigin sjást á LED-ræmunni efst á borðinu. Ræman virkar eins og **reipitog**: hún byrjar í miðjunni og í hvert skipti sem þú færð stig færist þinn litur einn reit lengra yfir á hlið andstæðingsins (gulur færir hann tvo). Sá sem fyrstur dregur ræmuna alla leið yfir vinnur lotuna og spilið byrjar upp á nýtt.
+7. Þegar litirnir lenda á sama stað á hringnum blandast þeir saman, en **blái** fer yfir á meðan þeir eru saman.
+8. Stigin sjást á LED-ræmunni efst á borðinu. Ræman virkar eins og **reipitog**: hún byrjar í miðjunni og í hvert skipti sem þú færð stig færist liturinn þinn einn reit lengra yfir á hlið andstæðingsins (gulur færir hann um tvo). Sá sem dregur ræmuna fyrstur alla leið yfir vinnur lotuna og spilið byrjar upp á nýtt.
 9. Ljósin 3 við hliðina á tökkunum sýna hversu margar lotur hvor leikmaður hefur unnið.
 
 ## Takkar
@@ -37,12 +37,20 @@ git clone https://github.com/Bordspil/h26_h4_spil-2.git
 ```
 ### Blueprint
 Verkefnið á blaði.
-![blueprint](blueprint.png)
+
+<img src="blueprint.jpg" width="400">
 
 ### Back
-Undir leikinu; hvernig það lýtur.
-![back](back.png)
+Undir leiknum; hvernig það lítur út.
+
+<img src="back.jpg" width="500">
 
 ### Top
-Hvenig leikurinn lýtur út fyrir ofan.
-![top](top.png)
+Hvernig leikurinn lítur út fyrir ofan.
+
+<img src="top.jpg" width="500">
+
+### Myndband
+
+https://github.com/user-attachments/assets/f349dc86-dc3a-482c-826f-ab344fa80451
+
